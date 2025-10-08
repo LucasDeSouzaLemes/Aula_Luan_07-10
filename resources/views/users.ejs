@@ -1,0 +1,31 @@
+<% layout('./layouts/main') -%>
+
+<main class="container my-4">
+  <div class="card-body text-center p-5">
+    <h1 class="display-6 fw-semibold mb-2">Olá <%= user.name %></h1>
+    <p class="text-secondary mb-4">Você está autenticado. Use o botão abaixo para continuar ou sair da sessão.</p>
+
+    <div class="d-flex gap-2 justify-content-center mb-5">
+      <button class="btn btn-outline-danger px-4" id="btn-sair">Sair</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4">Lista de Usuários</h2>
+      <div class="row">
+        <% for (const usuario of users) { %>
+          <div class="col-md-4 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><%= usuario.name %></h5>
+                <p class="card-text"><%= usuario.email %></p>
+                <small class="text-muted">ID: <%= usuario.id %></small>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>
